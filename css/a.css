@@ -57,8 +57,15 @@ h1{font-size:8.9vw;white-space:nowrap;margin-left:-.05em;letter-spacing:-.06em}
 .vid{position:relative;flex:none;height:min(66vh,620px);aspect-ratio:16/9;scroll-snap-align:center}.vid video{width:100%;height:100%;object-fit:cover;display:block}.vid figcaption{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}.vid button{background:var(--g);color:var(--ink);padding:11px 18px;font-size:15px;font-weight:700;transition:background-color .25s,color .25s}.vid button:hover{background:var(--ink);color:var(--g)}
 .bar-s{position:relative;padding-bottom:12vh}.bar-i{height:min(96vh,1000px);overflow:hidden;position:relative}.bar-i img{width:100%;height:116%;object-fit:cover;object-position:60% 40%}
 .bar-i::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--g),#04050600 22%,#04050600 45%,#040506d9 80%,var(--g))}
-.bar-t{position:relative;margin-top:-30vh;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,90px);align-items:end}.bar-t p{font-size:19px;max-width:26em;margin-top:26px}
-.bar-l li{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:18px 0;border-bottom:6px solid var(--blue);box-shadow:0 16px 26px -20px #6f82ff}.bar-l b{display:block;font-size:clamp(24px,2.5vw,38px);font-weight:900;font-stretch:140%;letter-spacing:-.04em;line-height:1;margin-bottom:6px}.bar-l em{font-style:normal;white-space:nowrap;font-size:clamp(34px,3.8vw,60px);font-weight:200;font-stretch:80%;line-height:.9}
+.bar-t{position:relative;margin-top:-30vh}.bar-t p{font-size:19px;max-width:26em;margin-top:26px}
+/* Getränke als Bilder. Die Fotos haben schwarzen Grund, "lighten" lässt ihn verschwinden */
+.bar-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7vh clamp(14px,2.4vw,40px);margin-top:8vh}
+.bar-l li{display:grid;grid-template-columns:1fr auto;align-items:baseline;align-content:start;gap:6px 12px}
+.bar-l img{grid-column:1/-1;width:100%;height:clamp(260px,29vw,500px);object-fit:contain;mix-blend-mode:lighten;transform-origin:50% 80%;-webkit-mask-image:linear-gradient(#000 82%,#0000);mask-image:linear-gradient(#000 82%,#0000);transition:scale .6s cubic-bezier(.16,1,.3,1)}
+.bar-l b{font-size:clamp(20px,1.9vw,30px);font-weight:900;font-stretch:135%;letter-spacing:-.04em;line-height:1}.bar-l em{font-style:normal;white-space:nowrap;font-size:clamp(20px,1.9vw,30px);font-weight:300;font-stretch:80%;line-height:1}.bar-l span{grid-column:1/-1;color:var(--mut);font-size:16px;line-height:1.4}
+@media(hover:hover){.bar-l li:hover img{scale:1.07}}
+/* ohne Glühwein sind es sieben: dann wird das erste Getränk doppelt breit, und das Raster geht auf */
+.bar-l li[hidden]+li{grid-column:span 2}
 .bar-l li[hidden]{display:none}
 .laden{padding-block:10vh 9vh}.lt{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}.lt p{font-size:19px;max-width:28em}
 .rail{display:flex;gap:14px;overflow-x:auto;margin-top:7vh;padding-inline:clamp(18px,3.4vw,56px);scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#fff #1c2126;padding-bottom:22px}.rail img{height:min(66vh,620px);width:auto;max-width:none;scroll-snap-align:center}
@@ -79,7 +86,7 @@ h1{font-size:8.9vw;white-space:nowrap;margin-left:-.05em;letter-spacing:-.06em}
  .list{grid-template-columns:1fr}.list>div:last-child{padding:0}.crew{grid-template-columns:1fr;height:auto}.p{height:78svh}.lt{grid-template-columns:1fr}.rail img{height:56vw}
  .faq{grid-template-columns:minmax(0,1fr);padding-block:8vh 12vh}.faq h2{position:static}
  .vid{height:52vw}.gross p{font-size:6.6vw}.stimmen{grid-template-columns:minmax(0,1fr);padding-block:14vh 10vh}
- .bar-i{height:74svh}.bar-t{grid-template-columns:1fr;margin-top:-20svh}
+ .bar-i{height:74svh}.bar-t{margin-top:-20svh}.bar-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 16px;margin-top:44px}.bar-l img{height:56vw}.bar-l b,.bar-l em{font-size:19px}.bar-l span{font-size:15px}
  .foot{grid-template-columns:1fr;padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){.drive{height:auto}.stick{position:static;height:auto;display:grid;gap:12vh;padding-block:20vh}.st{position:static;opacity:1}}
 
